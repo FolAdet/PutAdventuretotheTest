@@ -21,11 +21,47 @@ def test_oxygen(capsys):
     output = capsys.readouterr().out
     assert "Oxygen: 80" in output
 
+def test_oxygen(capsys):
+    #should display the oxygen amount
+    display_statistics(100, 80, 20, 50, 45)
+    output = capsys.readouterr().out
+    assert "Oxygen: 70" in output
+
+def test_oxygen(capsys):
+    #should display the oxygen amount
+    display_statistics(100, 80, 20, 50, 45)
+    output = capsys.readouterr().out
+    assert "Oxygen: 45" in output
+
+def test_oxygen(capsys):
+    #should display the oxygen amount
+    display_statistics(100, 80, 20, 50, 45)
+    output = capsys.readouterr().out
+    assert "Oxygen: 8" in output
+
 def test_power(capsys):
     #should display the power of the user
     display_statistics(100, 80, 20, 50, 45)
     output = capsys.readouterr().out
     assert "Power: 20" in output
+
+def test_power(capsys):
+    #should display the power of the user
+    display_statistics(100, 80, 20, 50, 45)
+    output = capsys.readouterr().out
+    assert "Power: 40" in output
+
+def test_power(capsys):
+    #should display the power of the user
+    display_statistics(100, 80, 20, 50, 45)
+    output = capsys.readouterr().out
+    assert "Power: 50" in output
+
+def test_power(capsys):
+    #should display the power of the user
+    display_statistics(100, 80, 20, 50, 45)
+    output = capsys.readouterr().out
+    assert "Power: 100" in output
 
 def test_survivalPoints(capsys):
     #should display the survival point of the user
