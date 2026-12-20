@@ -132,26 +132,3 @@ You can collect additional items throughout the adventure.
 """)
 
 
-#scenerio one
-print("-"*80)
-print("""
-Scenario 1: The Medical Bay
-
-You step away from the medical terminal and examine the room.
-
-A cabinet is hanging open. Medical supplies are scattered across the floor. You notice a dead security officer near the entrance. His uniform is torn, and there are deep scratches across the metal wall beside him.
-
-You approach the body and notice a security keycard attached to his belt.
-
-Suddenly, something bangs against the ventilation shaft above you.
-
-What do you do?
-A 
-Choice A: Search the medical cabinets for supplies.
-
-B 
-Choice B: Immediately leave the medical bay.
-
-C 
-Choice C: Open the ventilation shaft and investigate the noise.
-""")
