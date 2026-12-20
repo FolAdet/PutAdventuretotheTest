@@ -1,77 +1,38 @@
+
 import pytest
-import userStat
+from userStat import display_statistics
 
-from main import display_statistics
 
-#First test is to check the user health
-#class is called from userstat and will display the display_statistics
-def test_health(capsys):
-    #will call the display statistic function and show the stat for health
-    display_statistics(100, 80, 20, 50, 45)
-    #capture the output of the function
+@pytest.mark.parametrize("health", [100, 80, 50, 25, 10])
+def test_health(capsys, health):
+    display_statistics(health, 80, 20, 50, 45)
     output = capsys.readouterr().out
-    #the resulting output should show the health
-    assert "Health: 100" in output
+    assert f"Health: {health}" in output
 
-#second test is to check the oxygen of the user
-#call the display stat class
-def test_oxygen(capsys):
-    #should display the oxygen amount
-    display_statistics(100, 80, 20, 50, 45)
+
+@pytest.mark.parametrize("oxygen", [80, 70, 45, 8])
+def test_oxygen(capsys, oxygen):
+    display_statistics(100, oxygen, 20, 50, 45)
     output = capsys.readouterr().out
-    assert "Oxygen: 80" in output
+    assert f"Oxygen: {oxygen}" in output
 
-def test_oxygen(capsys):
-    #should display the oxygen amount
-    display_statistics(100, 80, 20, 50, 45)
+
+@pytest.mark.parametrize("power", [20, 40, 50, 100])
+def test_power(capsys, power):
+    display_statistics(100, 80, power, 50, 45)
     output = capsys.readouterr().out
-    assert "Oxygen: 70" in output
+    assert f"Power: {power}" in output
 
-def test_oxygen(capsys):
-    #should display the oxygen amount
-    display_statistics(100, 80, 20, 50, 45)
+
+@pytest.mark.parametrize("points", [0, 10, 25, 50, 100])
+def test_survivalPoints(capsys, points):
+    display_statistics(100, 80, 20, points, 45)
     output = capsys.readouterr().out
-    assert "Oxygen: 45" in output
+    assert f"Survival Points: {points}" in output
 
-def test_oxygen(capsys):
-    #should display the oxygen amount
-    display_statistics(100, 80, 20, 50, 45)
+
+@pytest.mark.parametrize("time", [45, 30, 15, 5, 1])
+def test_timeRemaining(capsys, time):
+    display_statistics(100, 80, 20, 50, time)
     output = capsys.readouterr().out
-    assert "Oxygen: 8" in output
-
-def test_power(capsys):
-    #should display the power of the user
-    display_statistics(100, 80, 20, 50, 45)
-    output = capsys.readouterr().out
-    assert "Power: 20" in output
-
-def test_power(capsys):
-    #should display the power of the user
-    display_statistics(100, 80, 20, 50, 45)
-    output = capsys.readouterr().out
-    assert "Power: 40" in output
-
-def test_power(capsys):
-    #should display the power of the user
-    display_statistics(100, 80, 20, 50, 45)
-    output = capsys.readouterr().out
-    assert "Power: 50" in output
-
-def test_power(capsys):
-    #should display the power of the user
-    display_statistics(100, 80, 20, 50, 45)
-    output = capsys.readouterr().out
-    assert "Power: 100" in output
-
-def test_survivalPoints(capsys):
-    #should display the survival point of the user
-    display_statistics(100, 80, 20, 50, 45)
-    output = capsys.readouterr().out
-    assert "Survival Points: 50" in output
-
-def test_timeRemaining(capsys):
-    #should show the amount of time left
-    display_statistics(100, 80, 20, 50, 45)
-    output = capsys.readouterr().out
-    assert "Time Remaining: 45"
-
+    assert f"Time Remaining: {time}" in output
